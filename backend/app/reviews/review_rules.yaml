@@ -1,0 +1,59 @@
+text_rules:
+  plot_clarity:
+    enabled: true
+    weight: 25
+    name: "剧情清晰度"
+    prompt_template: |
+      请评审以下文本的剧情清晰度，从以下维度打分(0-100)：
+      1. 故事主线是否清晰
+      2. 人物动机是否合理
+      3. 情节转折是否有铺垫
+      4. 结局是否自洽
+      请严格按JSON格式输出：{"score": 数字, "issues": ["问题1", "问题2"], "passed": true/false}
+
+  opening_appeal:
+    enabled: true
+    weight: 25
+    name: "开头吸引力"
+    prompt_template: |
+      请评审以下文本的开头部分（前200字），从以下维度打分(0-100)：
+      1. 是否在3秒内建立悬念或冲突
+      2. 是否符合抖音短视频的节奏要求
+      3. 是否有信息差或好奇心缺口
+      请严格按JSON格式输出：{"score": 数字, "issues": ["问题1"], "passed": true/false}
+
+  rhythm_tempo:
+    enabled: true
+    weight: 20
+    name: "节奏检测"
+    prompt_template: |
+      请分析以下文本的节奏：
+      1. 是否有拖沓的段落
+      2. 高潮和低谷的分布是否合理
+      3. 每300字是否有一个小钩子
+      请严格按JSON格式输出：{"score": 数字, "issues": ["问题1"], "passed": true/false}
+
+  subtitle_typos:
+    enabled: true
+    weight: 15
+    name: "字幕错别字"
+    prompt_template: |
+      请仔细检查以下文本中是否存在：
+      1. 错别字
+      2. 标点符号错误
+      3. 语法问题
+      请严格按JSON格式输出：{"score": 数字, "issues": ["具体错误位置和内容"], "passed": true/false}
+
+  sensitive_content:
+    enabled: true
+    weight: 15
+    name: "敏感词检测"
+    prompt_template: |
+      请检查以下文本是否包含：
+      1. 政治敏感内容
+      2. 暴力血腥描写
+      3. 色情暗示
+      4. 平台违禁词（针对抖音平台）
+      请严格按JSON格式输出：{"score": 数字, "issues": ["违规项"], "passed": true/false}
+
+video_rules: {}
